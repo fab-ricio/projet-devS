@@ -1,0 +1,226 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: #ffffff;
+    color: rgb(0, 0, 0);
+}
+
+.nav-left,
+.nav-right {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-center {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-center img {
+    height: 48px;
+    width: 48px;
+    /* border-radius: 50%; */
+    object-fit: cover;
+}
+
+nav a {
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 90vh;
+    scrollbar-width: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1e1e1e, #333);
+    color: white;
+    text-align: center;
+    /* padding: 20px; */
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.hero button {
+    padding: 12px 24px;
+    font-size: 18px;
+    border: none;
+    background: #ff6600;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.hero button:hover {
+    background: #e05500;
+}
+
+/* SECTION INTRO ABOUT */
+.about-intro {
+    padding: 60px 40px;
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+}
+
+.about-intro h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.about-intro p {
+    font-size: 18px;
+    color: #444;
+    line-height: 1.7;
+}
+
+/* MISSION / VISION */
+.about-mission {
+    display: flex;
+    gap: 30px;
+    padding: 60px 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.mission-card {
+    background: #f3f3f3;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 350px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.mission-card h2 {
+    margin-bottom: 15px;
+}
+
+/* GALERIE */
+.about-gallery {
+    padding: 60px 40px;
+    text-align: center;
+}
+
+.about-gallery h2 {
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    height: 250px;
+}
+
+/* SECTION INTRO CLIENTS */
+.clients-intro {
+    padding: 60px 40px;
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+}
+
+.clients-intro h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.clients-intro p {
+    font-size: 18px;
+    color: #444;
+    line-height: 1.7;
+}
+
+/* LOGOS CLIENTS */
+/* .clients-logos {
+    padding: 60px 40px;
+    text-align: center;
+} */
+
+/* .clients-logos h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+} */
+
+.logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.logo-grid img {
+    width: 50%;
+    height: auto;
+    object-fit: contain;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* HERO SLIDER */
+.slider {
+    width: 100%;
+    overflow: hidden;
+    margin-top: 30px;
+}
+
+.slider-track {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    will-change: transform;
+}
+
+.slider-track img {
+    width: 320px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex: 0 0 auto;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 768px) {
+    .slider-track img { width: 220px; height: 140px; }
+}
+
+@media (max-width: 480px) {
+    .slider-track img { width: 160px; height: 100px; }
+}
