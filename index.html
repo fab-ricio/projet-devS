@@ -32,72 +32,10 @@
         <p>Un texte simple qui présente l'objectif ou l'identité de votre site web. Personnalisez-le comme vous voulez.
         </p>
         <button>Découvrir</button>
-
-        <!-- Slider: pour changer/ajouter des images, éditez le tableau `images` dans le script en bas du fichier -->
-        <div class="slider" aria-label="Défilement d'images">
-            <div class="slider-track"></div>
-        </div>
     </section>
 
 
-<script>
-    (async function(){
-        // Liste d'images à modifier directement ici
-        const images = [
-            'Images/hero1.jpg',
-            'Images/hero2.jpg',
-            'Images/hero3.jpg'
-        ];
-
-        const track = document.querySelector('.slider-track');
-        if(!track) return;
-
-        // Charger les images (en parallèle), puis créer les <img> dans la piste
-        const loaders = images.map(src => new Promise(resolve => {
-            const img = new Image();
-            img.src = src;
-            img.onload = img.onerror = () => resolve(img);
-        }));
-
-        const loaded = await Promise.all(loaders);
-        loaded.forEach(img => {
-            const el = document.createElement('img');
-            el.src = img.src;
-            el.alt = '';
-            el.loading = 'lazy';
-            track.appendChild(el);
-        });
-
-        // Dupliquer le contenu pour une boucle fluide
-        track.innerHTML += track.innerHTML;
-
-        // Animation continue de gauche -> droite
-        let trackWidth = track.scrollWidth / 2;
-        let pos = -trackWidth; // commence avec le premier jeu d'images décalé à gauche
-        track.style.transform = `translateX(${pos}px)`;
-        let speed = 0.5; // pixels par frame ( augmente pour accélérer )
-        let rafId;
-
-        function animate(){
-            pos += speed; // déplacement vers la droite
-            if(pos >= 0) pos = -trackWidth; // reset quand la première moitié revient en vue
-            track.style.transform = `translateX(${pos}px)`;
-            rafId = requestAnimationFrame(animate);
-        }
-        animate();
-
-        // Pause au survol
-        const slider = document.querySelector('.slider');
-        slider.addEventListener('mouseenter', ()=> cancelAnimationFrame(rafId));
-        slider.addEventListener('mouseleave', ()=> { animate(); });
-
-        // Recalculer les largeurs au redimensionnement
-        window.addEventListener('resize', ()=>{
-            trackWidth = track.scrollWidth / 2;
-            if(pos > 0 || pos < -trackWidth) pos = -trackWidth;
-        });
-    })();
-</script>
+    <script src="scripts/hero-bg.js" defer></script>
 
 </body>
 

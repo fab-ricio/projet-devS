@@ -194,33 +194,41 @@ nav a:hover {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-/* HERO SLIDER */
-.slider {
-    width: 100%;
+/* HERO BACKGROUND */
+.hero {
+    position: relative;
     overflow: hidden;
-    margin-top: 30px;
+    background: linear-gradient(135deg, #1e1e1e, #333);
+    /* fallback */
 }
 
-.slider-track {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    will-change: transform;
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45));
+    z-index: 1;
+    pointer-events: none;
 }
 
-.slider-track img {
-    width: 320px;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
-    flex: 0 0 auto;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+.hero h1,
+.hero p,
+.hero button {
+    position: relative;
+    z-index: 2;
 }
 
-@media (max-width: 768px) {
-    .slider-track img { width: 220px; height: 140px; }
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: opacity 1s ease-in-out;
+    opacity: 0;
+    z-index: 0;
 }
 
-@media (max-width: 480px) {
-    .slider-track img { width: 160px; height: 100px; }
+.hero-bg.visible {
+    opacity: 1;
 }
